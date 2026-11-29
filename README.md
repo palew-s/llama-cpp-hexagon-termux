@@ -1,6 +1,7 @@
+
 llama.cpp Hexagon NPU Termux 预编译全量包 / Prebuilt Package
 
-**🌐 语言 / Language:** 简体中文 | [English](README_EN.md)
+🌐 语言 / Language: 简体中文 | English
 
 ---
 
@@ -41,7 +42,16 @@ llama.cpp Hexagon NPU Termux 预编译全量包 / Prebuilt Package
   (如跳过此步，100% 报错 0x80000406)
 
 3. 启动服务
-解压包体，在 Termux 中执行以下命令：
+解压包体，在 Termux 中执行：
+
+```bash
+cd ~/my_npu_app
+export LD_LIBRARY_PATH=$(pwd)/lib
+export ADSP_LIBRARY_PATH=/data/local/tmp
+
+# 请替换模型路径，保留 --no-host 参数 (绕过 IOVA 限制)
+./bin/llama-server -m ~/你的模型路径_q4_0.gguf --device HTP0 -ngl 99 -c 2048 --host 127.0.0.1 --port 9932 --no-host
+```
 
 4. 连接前端
 启动成功后，可使用 SillyTavern (酒馆) 或 Chatbox 等第三方客户端，连接 API 接口：http://127.0.0.1:9932/v1。
@@ -52,5 +62,3 @@ llama.cpp Hexagon NPU Termux 预编译全量包 / Prebuilt Package
 · 为什么一定要在电脑上交叉编译？ 因为 NPU 固件 (libggml-htp-*.so) 需要高通的 Hexagon SDK 工具链，Termux 环境无法直接编译。
 · 关于 --no-host：Termux 无法正确获取 NPU 内存映射，不加此参数会导致 fastrpc_mmap failed 崩溃。
 · 模型爆内存：如果跑 7B 模型崩溃，可以把 -ngl 99 改小（如 -ngl 25），让 CPU 和 NPU 混合推理。
-
----
