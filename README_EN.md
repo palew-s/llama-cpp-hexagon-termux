@@ -1,5 +1,9 @@
+
 llama.cpp Hexagon NPU Termux Prebuilt Package
 
+**🌐 Language:** [简体中文](README.md) | English
+
+---
 A pre-compiled package for running llama.cpp on Qualcomm Snapdragon Hexagon NPU via Termux on non-rooted Android devices.
 
 📌 Overview
@@ -46,8 +50,6 @@ Once started, use third-party clients like SillyTavern or Chatbox to connect to 
 · Why cross-compile on PC? The NPU firmware (libggml-htp-*.so) requires the Qualcomm Hexagon SDK toolchain, which is unavailable in Termux.
 · About --no-host: Termux fails to fetch proper NPU memory mapping. Omitting this flag causes a fastrpc_mmap failed crash.
 
-
+---
 
 Created with extreme perseverance. Enjoy the NPU speed!
-
-
