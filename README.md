@@ -1,7 +1,7 @@
 
 llama.cpp Hexagon NPU Termux 预编译全量包 / Prebuilt Package
 
-🌐 语言 / Language: 简体中文 | English
+**🌐 语言 / Language:** 简体中文 | [English](README_EN.md)
 
 ---
 
