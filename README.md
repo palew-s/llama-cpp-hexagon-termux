@@ -32,16 +32,20 @@ llama.cpp Hexagon NPU Termux 预编译全量包 / Prebuilt Package
 🚀 快速开始
 
 1. 准备模型
+
 必须使用 Q4_0 量化格式的 GGUF 模型。其他格式（如 Q4_K_M）无法被 NPU 后端识别，会报错闪退。
 
 2. Shizuku 权限绕过 (极其重要)
+
 由于 Android SELinux 限制，DSP 拒绝从 App 私有目录加载固件。
 
 · 安装并激活 Shizuku。
 · 使用 MT 管理器（赋予 Shizuku 权限），将 my_npu_app/lib/ 目录下的所有 .so 文件，复制到系统的 /data/local/tmp/ 目录中。
-  (如跳过此步，100% 报错 0x80000406)
+
+(如跳过此步，100% 报错 0x80000406)
 
 3. 启动服务
+
 解压包体，在 Termux 中执行：
 
 ```bash
@@ -54,6 +58,7 @@ export ADSP_LIBRARY_PATH=/data/local/tmp
 ```
 
 4. 连接前端
+
 启动成功后，可使用 SillyTavern (酒馆) 或 Chatbox 等第三方客户端，连接 API 接口：http://127.0.0.1:9932/v1。
 (注：自带的 WebUI 因官方架构变更大概率白屏，请使用第三方客户端。)
 
