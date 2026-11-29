@@ -87,5 +87,3 @@ llama.cpp Hexagon NPU Termux 预编译全量包 / Prebuilt Package
 ---
 
 Created with extreme perseverance. Enjoy the NPU speed!
-
----
