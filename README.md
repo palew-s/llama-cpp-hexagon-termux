@@ -35,7 +35,7 @@ llama.cpp Hexagon NPU Termux 预编译全量包 / Prebuilt Package
 
 ⚡️ 极限性能实测 (Tested)
 
-· 模型：Mistral 7B & Qwen 4B (Q4_0 格式)
+· 测试模型：Mistral 7B & Qwen 4B (Q4_0 格式)
 · 测试参数：-ngl 99 (全量 NPU) + -c 8192 (上下文上限) + 4个虚拟设备
 · 测试环境：真我 GT6 (16GB 物理内存 + 12GB 虚拟内存扩展)
 
@@ -59,7 +59,13 @@ llama.cpp Hexagon NPU Termux 预编译全量包 / Prebuilt Package
 🚀 快速开始
 
 1. 准备模型
-必须使用 Q4_0 量化格式的 GGUF 模型。其他格式（如 Q4_K_M）无法被 NPU 后端识别，会报错闪退。
+
+· 首选与推荐：Q4_0 格式（原生 NPU 算子，理论内存占用最小，极限长上下文最稳）。
+· 扩展支持（实测表现优异）：Q4_K_M 格式也可成功启动，且生成速度可比肩 Q4_0。 实测在 4B 模型（Qwen）下，K_M 格式在 3000 Token 负载时生成速度达到 12.03 t/s，全程无报错。
+
+*⚠️ 提示：虽然 K_M 启动和生成速度都很猛，但它的物理文件体积比 Q4_0 大。在跑 7B 模型并硬塞 8000 以上超长上下文时，K_M 极大可能会因为物理内存超限而触发 OOM 闪退。因此，4B 及以下模型推荐 K_M；7B 模型建议换回 Q4_0。
+
+(注：由于测试样本有限，目前仅验证了 Qwen 4B 与 Mistral 7B 的 Q4_0 及 Q4_K_M 两种格式。其他格式如 Q8_0、IQ4_XS 等未做测试，不保证完全兼容。)
 
 2. 权限绕过与固件注入 (极其重要)
 由于 Android SELinux 策略的严格限制，非 Root 环境下 DSP 拒绝从 App 私有目录加载固件。你必须获取 Shell 权限，将固件复制到系统公共目录。
@@ -83,7 +89,3 @@ llama.cpp Hexagon NPU Termux 预编译全量包 / Prebuilt Package
 · 关于上下文参数的“虚假繁荣”：实测发现，启动时设置 -c 16384 也能成功跑起来。但这只是因为系统采用了“懒分配”。一旦真实负载逼近 8000 Token，物理内存就会面临极大压力。为保证绝对稳定，日常使用请以 8192 作为上限。
 · 硬件内存要求：若设备物理内存低于 12GB，强烈建议在系统中开启“内存扩展（虚拟内存）”，否则跑 7B 模型极易因 OOM 被系统强杀。
 · 关于系统兼容性：即便获取了 Shell 权限，各家 OEM 的底层限制依然存在。若在部分严格系统上遇到 Permission denied，可能意味着该系统彻底封死了此路径。
-
----
-
-Created with extreme perseverance. Enjoy the NPU speed!
