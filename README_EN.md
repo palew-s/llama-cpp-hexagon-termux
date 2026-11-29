@@ -1,6 +1,7 @@
 
 llama.cpp Hexagon NPU Termux Prebuilt Package
 
+
 **🌐 Language:** [简体中文](README.md) | English
 
 A pre-compiled package for running llama.cpp on Qualcomm Snapdragon Hexagon NPU via Termux on non-rooted Android devices. (Note: If your device is already rooted, you can directly modify system permissions; this bypass method is unnecessary.)
@@ -31,7 +32,7 @@ With a sufficient memory pool (Physical RAM + Virtual RAM), even if memory swapp
 
 ⚡️ Extreme Performance (Tested)
 
-· Model: Mistral 7B & Qwen 4B (Q4_0)
+· Tested Models: Mistral 7B (Q4_0) & Qwen 4B (Q4_0)
 · Parameters: -ngl 99 (Full NPU) + -c 8192 + 4 Virtual Devices
 · Test Environment: Realme GT6 (16GB Physical + 12GB Virtual RAM)
 
@@ -55,7 +56,37 @@ Test Reports:
 🚀 Quick Start
 
 1. Model Requirement
-You MUST use Q4_0 quantized GGUF models. Other formats (like Q4_K_M) are not supported by the NPU backend.
+
+· Officially Recommended: Q4_0 (Native NPU operator, theoretically lowest memory footprint, most stable for extreme long contexts).
+· Extended Support (Tested & Excellent): Q4_K_M format can also start successfully, and its generation speed is comparable to Q4_0! Tested on Qwen 4B, K_M achieved a generation speed of 12.03 t/s (at ~3000 token load) with zero errors.
+
+*⚠️ Reminder: Although K_M runs fast, its file size is larger than Q4_0. When running 7B models and forcing long contexts over 8000 tokens, K_M is highly likely to trigger OOM crashes due to physical memory limits. Therefore, use K_M freely for 4B models or lower; switch back to Q4_0 for 7B models.
+
+(Note: Limited by sample size, only Qwen 4B and Mistral 7B in Q4_0 and Q4_K_M were verified. Other formats like Q8_0 or IQ4_XS are untested, compatibility not guaranteed.)
 
 2. Privilege Escalation & Firmware Injection (Crucial)
 Due to strict Android SELinux restrictions, the DSP refuses to load firmware from the app's private directory in a non-root environment. You must obtain Shell privileges to copy the firmware.
+
+· Escalate Privileges: Use tools like Shizuku to gain shell-level access.
+· Inject Firmware: Use a terminal or file manager with shell access (e.g., MT Manager granted with Shizuku permission, or any other similar tool) to copy ALL .so files from my_npu_app/lib/ to the system's /data/local/tmp/ directory.
+  (Skipping this step will result in error 0x80000406)
+
+3. Start Server
+Extract the package and run in Termux:
+
+4. Connect Frontend
+Once started, connect via API: http://127.0.0.1:9932/v1. (Please set Context Size to 8192 in your client).
+
+---
+
+⚠️ FAQ
+
+· Why cross-compile on PC? The NPU firmware requires the Qualcomm Hexagon SDK toolchain. You don't need to compile; just use this repo.
+· About --no-host: Bypasses IOVA limits in Termux.
+· About "Fake" Context Limits: You can start the server with -c 16384, but this is just lazy allocation. Once the real load approaches 8000 tokens, physical memory will be stressed. For absolute stability, use 8192 as the upper limit.
+· Low RAM Devices: If your phone has less than 12GB RAM, enable "Memory Extension/Virtual RAM" in settings, or the system will kill the 7B model due to OOM.
+· System Compatibility: Even with Shell privileges, OEM restrictions remain. If you encounter Permission denied on strict systems, it means the path is completely blocked.
+
+---
+
+Created with extreme perseverance. Enjoy the NPU speed!
