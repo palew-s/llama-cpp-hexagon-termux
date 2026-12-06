@@ -1,7 +1,8 @@
 
 llama.cpp Hexagon NPU Termux 预编译全量包 / Prebuilt Package
 
-**🌐 语言 / Language:** 简体中文 | [English](README_EN.md)
+**🌐 语言 / Language:** 
+简体中文 | [English](README_EN.md)
 
 ---
 
@@ -78,7 +79,7 @@ llama.cpp Hexagon NPU Termux 预编译全量包 / Prebuilt Package
 解压包体，在 Termux 中执行：
 
 4. 连接前端
-启动成功后，可使用 SillyTavern (酒馆) 或 Chatbox 等第三方客户端，连接 API 接口：http://127.0.0.1:9932/v1。请务必在客户端中将 Context Size 设置为 8192。
+启动成功后，可使用 SillyTavern (酒馆) 或 Chatbox 等第三方客户端，连接 API 接口：http://127.0.0.1:9932/v1  。请务必在客户端中将 Context Size 设置为 8192。
 
 ---
 
