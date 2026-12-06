@@ -2,7 +2,8 @@
 llama.cpp Hexagon NPU Termux Prebuilt Package
 
 
-**🌐 Language:** [简体中文](README.md) | English
+**🌐 Language:**
+[简体中文](README.md) | English
 
 A pre-compiled package for running llama.cpp on Qualcomm Snapdragon Hexagon NPU via Termux on non-rooted Android devices. (Note: If your device is already rooted, you can directly modify system permissions; this bypass method is unnecessary.)
 
@@ -75,7 +76,7 @@ Due to strict Android SELinux restrictions, the DSP refuses to load firmware fro
 Extract the package and run in Termux:
 
 4. Connect Frontend
-Once started, connect via API: http://127.0.0.1:9932/v1. (Please set Context Size to 8192 in your client).
+Once started, connect via API: http://127.0.0.1:9932/v1  . (Please set Context Size to 8192 in your client).
 
 ---
 
